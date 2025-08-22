@@ -1,0 +1,31 @@
+@using DeliveryDashboard.Models
+
+<div class="delivery-section">
+	<div class="section-header">
+		<h2>@Title</h2>
+	</div>
+	<div class="section-container">
+		@foreach (var order in Orders)
+		{
+			<div class="order-card">
+				<div class="order-info">
+					<div class="order-id">@order.SalesOrderNumber</div>
+					<div>Pounds: @order.TotalPounds.ToString("N0")  Customer: @order.CustomerName</div>
+				</div>
+				<div class="order-actions">
+					@if (order.IsPulled)
+					{
+						<span class="badge-pulled">PULLED</span>
+					}
+					<button class="button-send" disabled="@order.IsPulled" @onclick="() => OnSendNow.InvokeAsync(order)">Send Now</button>
+				</div>
+			</div>
+		}
+	</div>
+</div>
+
+@code {
+	[Parameter] public string Title { get; set; } = string.Empty;
+	[Parameter] public IReadOnlyList<SalesOrder> Orders { get; set; } = Array.Empty<SalesOrder>();
+	[Parameter] public EventCallback<SalesOrder> OnSendNow { get; set; }
+}

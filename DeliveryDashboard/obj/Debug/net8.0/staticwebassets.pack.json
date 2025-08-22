@@ -1,0 +1,41 @@
+{
+  "Files": [
+    {
+      "Id": "/workspace/DeliveryDashboard/obj/Debug/net8.0/scopedcss/projectbundle/DeliveryDashboard.bundle.scp.css",
+      "PackagePath": "staticwebassets/DeliveryDashboard.bundle.scp.css"
+    },
+    {
+      "Id": "/workspace/DeliveryDashboard/wwwroot/app.css",
+      "PackagePath": "staticwebassets/app.css"
+    },
+    {
+      "Id": "/workspace/DeliveryDashboard/wwwroot/bootstrap/bootstrap.min.css",
+      "PackagePath": "staticwebassets/bootstrap/bootstrap.min.css"
+    },
+    {
+      "Id": "/workspace/DeliveryDashboard/wwwroot/bootstrap/bootstrap.min.css.map",
+      "PackagePath": "staticwebassets/bootstrap/bootstrap.min.css.map"
+    },
+    {
+      "Id": "/workspace/DeliveryDashboard/wwwroot/favicon.png",
+      "PackagePath": "staticwebassets/favicon.png"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.DeliveryDashboard.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.build.DeliveryDashboard.props",
+      "PackagePath": "build\\DeliveryDashboard.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.buildMultiTargeting.DeliveryDashboard.props",
+      "PackagePath": "buildMultiTargeting\\DeliveryDashboard.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.buildTransitive.DeliveryDashboard.props",
+      "PackagePath": "buildTransitive\\DeliveryDashboard.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

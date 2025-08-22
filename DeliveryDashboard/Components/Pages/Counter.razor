@@ -1,0 +1,8 @@
+@page "/counter"
+@code {
+	protected override void OnInitialized()
+	{
+		Navigation.NavigateTo("/");
+	}
+	[Inject] private NavigationManager Navigation { get; set; } = default!;
+}
