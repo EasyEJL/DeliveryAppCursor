@@ -1,0 +1,31 @@
+@page "/"
+@attribute [Authorize]
+
+<PageTitle>Deliveries</PageTitle>
+
+<h2>Today's Deliveries</h2>
+<DeliverySection Title="Today's Deliveries" Orders="todayOrders" OnSendNow="SendNow" />
+
+<h2>Tomorrow's Deliveries</h2>
+<DeliverySection Title="Tomorrow's Deliveries" Orders="tomorrowOrders" OnSendNow="SendNow" />
+
+<h2>Future Deliveries</h2>
+<DeliverySection Title="Future Deliveries" Orders="futureOrders" OnSendNow="SendNow" />
+
+@code {
+	private IReadOnlyList<Models.SalesOrder> todayOrders = Array.Empty<Models.SalesOrder>();
+	private IReadOnlyList<Models.SalesOrder> tomorrowOrders = Array.Empty<Models.SalesOrder>();
+	private IReadOnlyList<Models.SalesOrder> futureOrders = Array.Empty<Models.SalesOrder>();
+
+	[Inject] private Services.IOrdersApi OrdersApi { get; set; } = default!;
+
+	protected override async Task OnInitializedAsync()
+	{
+		var result = await OrdersApi.GetDashboardAsync();
+		todayOrders = result.Today;
+		tomorrowOrders = result.Tomorrow;
+		futureOrders = result.Future;
+	}
+
+	private Task SendNow(Models.SalesOrder order) => OrdersApi.SendNowAsync(order.SalesOrderNumber);
+}
