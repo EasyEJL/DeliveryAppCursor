@@ -1,0 +1,96 @@
+@page "/deliveries"
+@attribute [Authorize]
+@using DeliveriesApp.Models
+@inject DeliveriesApp.Services.IDeliveriesService DeliveriesService
+
+<h1>Deliveries</h1>
+
+@if (_isLoading)
+{
+	<p>Loading deliveries...</p>
+}
+else
+{
+	<div class="mb-4">
+		<h3>Today's Deliveries</h3>
+		@RenderOrders(_todayOrders)
+	</div>
+	<div class="mb-4">
+		<h3>Tomorrow's Deliveries</h3>
+		@RenderOrders(_tomorrowOrders)
+	</div>
+	<div class="mb-4">
+		<h3>Future Deliveries</h3>
+		@RenderOrders(_futureOrders)
+	</div>
+}
+
+@code {
+	private bool _isLoading = true;
+	private List<SalesOrder> _todayOrders = new();
+	private List<SalesOrder> _tomorrowOrders = new();
+	private List<SalesOrder> _futureOrders = new();
+	private HashSet<string> _sending = new();
+
+	protected override async Task OnInitializedAsync()
+	{
+		_isLoading = true;
+		try
+		{
+			var todayTask = DeliveriesService.GetTodaysDeliveriesAsync();
+			var tomorrowTask = DeliveriesService.GetTomorrowsDeliveriesAsync();
+			var futureTask = DeliveriesService.GetFutureDeliveriesAsync();
+			await Task.WhenAll(todayTask, tomorrowTask, futureTask);
+			_todayOrders = todayTask.Result;
+			_tomorrowOrders = tomorrowTask.Result;
+			_futureOrders = futureTask.Result;
+		}
+		finally
+		{
+			_isLoading = false;
+		}
+	}
+
+	private RenderFragment RenderOrders(List<SalesOrder> orders) => builder =>
+	{
+		if (orders.Count == 0)
+		{
+			builder.AddMarkupContent(0, "<p class='text-muted'>No deliveries.</p>");
+			return;
+		}
+
+		builder.OpenElement(1, "ul");
+		builder.AddAttribute(2, "class", "list-group");
+		var seq = 3;
+		foreach (var order in orders)
+		{
+			builder.OpenElement(seq++, "li");
+			builder.AddAttribute(seq++, "class", "list-group-item d-flex justify-content-between align-items-center");
+			builder.OpenElement(seq++, "div");
+			builder.AddContent(seq++, $"{order.OrderNumber} — {order.CustomerName} — {order.TotalPounds:N0} lbs");
+			builder.CloseElement();
+			builder.OpenElement(seq++, "button");
+			builder.AddAttribute(seq++, "class", "btn btn-sm btn-outline-primary");
+			builder.AddAttribute(seq++, "disabled", _sending.Contains(order.OrderNumber));
+			builder.AddAttribute(seq++, "onclick", EventCallback.Factory.Create(this, () => OnSendNow(order.OrderNumber)));
+			builder.AddContent(seq++, _sending.Contains(order.OrderNumber) ? "Sending..." : "Send Now");
+			builder.CloseElement();
+			builder.CloseElement();
+		}
+		builder.CloseElement();
+	};
+
+	private async Task OnSendNow(string orderNumber)
+	{
+		if (_sending.Contains(orderNumber)) return;
+		_sending.Add(orderNumber);
+		try
+		{
+			await DeliveriesService.SendNowAsync(orderNumber);
+		}
+		finally
+		{
+			_sending.Remove(orderNumber);
+		}
+	}
+}
