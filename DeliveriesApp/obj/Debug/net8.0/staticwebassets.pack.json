@@ -1,0 +1,41 @@
+{
+  "Files": [
+    {
+      "Id": "/workspace/DeliveriesApp/obj/Debug/net8.0/scopedcss/projectbundle/DeliveriesApp.bundle.scp.css",
+      "PackagePath": "staticwebassets/DeliveriesApp.bundle.scp.css"
+    },
+    {
+      "Id": "/workspace/DeliveriesApp/wwwroot/app.css",
+      "PackagePath": "staticwebassets/app.css"
+    },
+    {
+      "Id": "/workspace/DeliveriesApp/wwwroot/bootstrap/bootstrap.min.css",
+      "PackagePath": "staticwebassets/bootstrap/bootstrap.min.css"
+    },
+    {
+      "Id": "/workspace/DeliveriesApp/wwwroot/bootstrap/bootstrap.min.css.map",
+      "PackagePath": "staticwebassets/bootstrap/bootstrap.min.css.map"
+    },
+    {
+      "Id": "/workspace/DeliveriesApp/wwwroot/favicon.png",
+      "PackagePath": "staticwebassets/favicon.png"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.DeliveriesApp.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.build.DeliveriesApp.props",
+      "PackagePath": "build\\DeliveriesApp.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.buildMultiTargeting.DeliveriesApp.props",
+      "PackagePath": "buildMultiTargeting\\DeliveriesApp.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.buildTransitive.DeliveriesApp.props",
+      "PackagePath": "buildTransitive\\DeliveriesApp.props"
+    }
+  ],
+  "ElementsToRemove": []
+}
